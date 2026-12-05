@@ -55,11 +55,10 @@ class CafeCalculator:
         print("=" * max_row_length)
         print(f"Без знижки: {total} UAH")
         if weekly_discount > 0:
-            total *= 1 - weekly_discount
-            print(f"З урахуванням щотижневої знижки (-{weekly_discount * 100:.2f}%): {total:.2f} UAH")
+            print(f"З урахуванням щотижневої знижки (-{weekly_discount * 100:.2f}%): {total * (1 - weekly_discount):.2f} UAH")
         if is_usual_customer and self.usual_customer_discount > 0:
-            total *= 1 - self.usual_customer_discount
-            print(f"З урахуванням знижки для постійних клієнтів (-{self.usual_customer_discount * 100:.2f}%): {total:.2f} UAH")
+            print(f"З урахуванням знижки для постійних клієнтів і щотижневої (-{(self.usual_customer_discount + weekly_discount) * 100:.2f}%): \
+{total * (1 - weekly_discount - self.usual_customer_discount):.2f} UAH")
         print("=" * max_row_length)
 
 weekly_discs = [0.1, 0.1, 0.1, 0.1, 0.2, 0.05, 0]
@@ -88,6 +87,7 @@ menu = {
 
 calc = CafeCalculator(weekly_discs, menu, 0.3)
 
-order = list(map(lambda s: s.strip(), input("Введіть назви страв, які було замовлено (через кому): ").split(",")))
+order = list(map(lambda s: s.strip(), 
+                 input("Введіть назви страв, які було замовлено (через кому): ").split(",")))
 is_usual_customer = True if input("Чи є клієнт постійним? (так/ні): ") == "так" else False
 calc.printReceipt(order, date.today(), is_usual_customer)

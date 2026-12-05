@@ -10,3 +10,17 @@ po_bukvam = yielda(string1 = string)
 
 for i in po_bukvam:
     print(i, end=", ")
+print()
+
+class Animal:
+    def __init__(self):
+        self.ball = "ballbro"
+
+    def __getattr__(self, name):
+        print("nice")
+        return "what"
+
+a = Animal()
+
+print(a.ball)
+print(hasattr(a, "balls"))
