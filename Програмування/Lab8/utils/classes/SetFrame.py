@@ -1,7 +1,8 @@
 from tkinter import *
 
-from ..values.colors import PRIMARY_COLOR
+from ..values.colors import *
 
-class SetFrame(Frame):
-    def __init__(self, master=None, **kwargs):
-        super().__init__(master, **kwargs, bg=PRIMARY_COLOR, padx=8, pady=8)
+class SetFrame(LabelFrame):
+    def __init__(self, master=None, title="", **kwargs):
+        label = Label(text=title, font=("Arial", 16), anchor=W, bg=BACKGROUND_COLOR, fg=TEXT_COLOR)
+        super().__init__(master, **kwargs, labelwidget=label, bg=BACKGROUND_COLOR)
