@@ -1,6 +1,6 @@
 from tkinter import *
 from ..mixins.WindowDesignMixin import WindowDesignMixin
-from ..values.colors import *
+from ..values.styles import *
 
 class Page(Toplevel, WindowDesignMixin):
     def __init__(self, root, title):
@@ -8,4 +8,4 @@ class Page(Toplevel, WindowDesignMixin):
         self.title(title)
         self.geometry("800x600")
 
-        self.setupdesign(self)
+        self.setupdesign()
