@@ -3,7 +3,7 @@
 #define ROWS 8
 #define COLUMNS 10
 
-int main(int argc, char const *argv[])
+int main()
 {
     double s;
     int L = 0;
@@ -52,7 +52,7 @@ int main(int argc, char const *argv[])
         double value = A[column][row];
 
         if (value == s) {
-            printf("\nIndex of the value searched: [%d, %d]", column, row);
+            printf("Index of the value searched: [%d, %d]\n", column, row);
             break;
         } else if (value < s) {
             R = mid - 1;
@@ -60,9 +60,9 @@ int main(int argc, char const *argv[])
             L = mid + 1;
         }
 
-    } while (L < R);
+    } while (L <= R);
 
-    if (L >= R) {
+    if (L > R) {
         printf("\nValue not found");
     }
 
