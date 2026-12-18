@@ -2,4 +2,4 @@ SECONDARY_COLOR = "#18184B"
 PRIMARY_COLOR = "#1e1f22"
 BACKGROUND_COLOR = "#2b2d30"#DBDBDB"
 TEXT_COLOR = "#dfe1e5"
-BASE_FONT = ("Courier new", 18)
+BASE_FONT = ("Courier new", 10)

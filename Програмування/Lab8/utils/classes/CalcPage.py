@@ -1,20 +1,18 @@
-from os import path
 from tkinter import *
 
 from pathlib import Path
 
 from .SetFrame import SetFrame
-
 from .StyledLabel import StyledLabel
 from ..values.styles import *
 
 from .StyledFrame import StyledFrame
+from .OperationsFrame import OperationsFrame
 from .Page import Page
+
 
 class CalcPage(Page):
     def __init__(self, master, setA, setB, setC, resultset):
-        counter = 0
-
         super().__init__(master, "Сторінка обчислень")
         self.geometry("800x600")
         self.grid_rowconfigure(0, weight=0)
@@ -46,21 +44,5 @@ class CalcPage(Page):
 
         setsframe.grid(row=2, column=0, sticky="nswe")
 
-        operationsframe = Frame(self, bg=BACKGROUND_COLOR)
-        operationlabel = StyledLabel(operationsframe, text=f"Операція № {1}:", font=(BASE_FONT[0], 10))
-
-    def calculate(self, setA, setB, setC):
-        differenceAB = setA - setB
-        intersectionBA = setB & setA
-        unionABBA = differenceAB | intersectionBA
-        unionCB = setC | setB
-
-        operation_contexts = (
-            (differenceAB, (setA, setB)),
-            (intersectionBA, (setB, setA)),
-            (unionABBA, (differenceAB, intersectionBA)),
-            (unionABBA - unionCB, (unionABBA, unionCB))
-        )
-
-        return operation_contexts
-        
+        operationsframe = OperationsFrame(self, setA, setB, setC)
+        operationsframe.grid(row=0, column=2, sticky="nswe")
